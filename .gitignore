@@ -1,0 +1,23 @@
+# Archivos de compilación y dependencias locales
+/build/
+/vendor/
+node_modules/
+.zig-cache/
+zig-out/
+*.exe
+*.dll
+*.obj
+*.pdb
+
+# Notas y respaldos locales
+*.json
+!package.json
+!package-lock.json
+ManoYa_Proyecto*.txt
+.env
+.env.*
+*.tmp
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
