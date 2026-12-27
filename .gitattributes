@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Los bloques WOFF2 se generan a partir de las tipografías indicadas en los créditos.
+web/fonts.css linguist-generated=true
