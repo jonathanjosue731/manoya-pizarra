@@ -85,3 +85,72 @@ for (const [name, corrupt] of [
     assert.throws(() => validate(d), /incompatible/);
   });
 }
+test("sin tarjeta central se pueden guardar y exportar incluso pizarras vacías", () => {
+  const d = { ...board(), nodes: [], edges: [], strokes: [] };
+  assert.equal(projectText(validate(d)), d.title + "\n");
+  d.nodes.push(board().nodes[1]);
+  assert.ok(projectText(validate(d)).includes(d.nodes[0].title));
+});
+
+const visual = (values) => ({
+  ...board().nodes[0],
+  kind: "shape",
+  title: "Prueba",
+  shape: "triangle",
+  id: "figura",
+  summary: "",
+  items: [],
+  ...values,
+});
+
+test("el TXT incluye las figuras y las descripciones sin incrustar imágenes ni recientes", () => {
+  const d = board();
+  d.nodes.push(
+    visual(),
+    visual({
+      kind: "image",
+      id: "logo",
+      title: "Logo del taller",
+      ratio: 1.5,
+      src: "data:image/webp;base64,UklGRg==",
+    }),
+  );
+  d.recent = ["figura", "logo", visual({ id: "previa", title: "Anterior" })];
+  const text = projectText(validate(JSON.parse(JSON.stringify(d))));
+  assert.match(text, /\[Triángulo\] Prueba/);
+  assert.match(text, /\[Imagen\] Logo del taller/);
+  assert.doesNotMatch(text, /Anterior|base64/);
+});
+
+for (const [name, entry] of [
+  ["forma inexistente", visual({ shape: "constructor" })],
+  ["tipo de papel desconocido", visual({ kind: "sticky", paper: "custom" })],
+  ["referencia perdida", "no-existe"],
+  [
+    "imagen externa",
+    visual({ kind: "image", ratio: 1, src: "https://example.org/a.png" }),
+  ],
+  [
+    "SVG sin convertir",
+    visual({
+      kind: "image",
+      ratio: 1,
+      src: "data:image/svg+xml;base64,PHN2Zy8+",
+    }),
+  ],
+  [
+    "atributo inyectado",
+    visual({
+      kind: "image",
+      ratio: 1,
+      src: 'data:image/png;base64,AA" onload="x',
+    }),
+  ],
+]) {
+  test("rechaza en recientes un objeto con " + name, () => {
+    assert.throws(
+      () => validate({ ...board(), recent: [entry] }),
+      /incompatible/,
+    );
+  });
+}
