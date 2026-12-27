@@ -36,6 +36,7 @@ function projectMenu(r) {
   showMenu(
     r,
     opt("PencilLine", "rename", "Cambiar nombre") +
+      opt("House", "toggleBrand", data.hideBrand ? "Mostrar marca ManoYa" : "Ocultar marca ManoYa") +
       opt("SquarePlus", "addTopic", "Nueva sección") +
       "<hr>" +
       opt("Copy", "copyText", "Copiar todo el texto") +
@@ -49,9 +50,7 @@ function projectMenu(r) {
   );
 }
 function siblings(n) {
-  return data.nodes.filter((v) =>
-    n.kind === "topic" ? v.kind === "topic" : ["sticky", "text"].includes(v.kind),
-  );
+  return data.nodes.filter((v) => (n.kind === "topic" ? v.kind === "topic" : isAnnotation(v)));
 }
 function rearrange(n, dir) {
   const rows = siblings(n),
@@ -80,20 +79,16 @@ function nodeMenu(id, r) {
         (idx < group.length - 1 ? opt("ArrowDown", "later", "Bajar", attrs) : "");
   showMenu(
     r,
-    swatches(id, n.color) +
-      "<hr>" +
+    (n.kind === "image" ? "" : swatches(id, n.color) + "<hr>") +
       opt("PencilLine", "edit", "Editar", attrs) +
       (board.hidden
         ? opt("LayoutDashboard", "locate", "Ver en la pizarra", attrs)
         : opt("FileText", "showDoc", "Ver en el documento", attrs)) +
       (n.kind === "topic" || n.kind === "hub" ? opt("Plus", "newItem", "Añadir ficha", attrs) : "") +
       (board.hidden ? "" : opt("Spline", "startLink", "Conectar", attrs)) +
-      (n.kind !== "hub"
-        ? opt("Copy", "duplicate", "Duplicar", attrs, "Ctrl + D") +
-          ordering +
-          "<hr>" +
-          opt("Trash2", "remove", "Eliminar", attrs, "", "bad")
-        : ""),
+      (n.kind !== "hub" ? opt("Copy", "duplicate", "Duplicar", attrs, "Ctrl + D") + ordering : "") +
+      "<hr>" +
+      opt("Trash2", "remove", "Eliminar", attrs, "Supr", "bad"),
   );
 }
 function entryMenu(b, r) {
@@ -137,7 +132,10 @@ function help() {
       ["Seleccionar · Mover lienzo", "V · H"],
       ["Nueva sección · Adhesivo · Texto", "B · N · T"],
       ["Conectar dos tarjetas", "C"],
-      ["Lápiz · Borrador de líneas", "P · E"],
+      ["Figuras y recientes · Imagen", "G · I"],
+      ["Pegar una captura", "Ctrl + V"],
+      ["Eliminar selección · Editar texto", "Supr · Intro"],
+      ["Lápiz · Borrador", "P · E"],
       ["Mover la vista", "Espacio + arrastrar"],
       ["Seleccionar varias tarjetas", "Mayús + arrastrar"],
       ["Ampliar o reducir", "Rueda del mouse"],
@@ -259,6 +257,12 @@ document.addEventListener("click", (ev) => {
   switch (a) {
     case "dismiss":
       modal.close();
+      return;
+    case "toggleBrand":
+      checkpoint();
+      data.hideBrand = !data.hideBrand;
+      persist();
+      refresh(true);
       return;
     case "project":
       projectMenu(r);
@@ -386,6 +390,19 @@ document.addEventListener("click", (ev) => {
             .join("") +
           "</div>",
       );
+      return;
+    case "toggleArt":
+    case "clearSlogan":
+    case "variant":
+      checkpoint();
+      if (a === "toggleArt") n.hideArt = !n.hideArt;
+      if (a === "clearSlogan") n.summary = "";
+      if (a === "variant") {
+        n[n.kind === "sticky" ? "paper" : "shape"] = b.dataset.variant;
+        remember(n);
+      }
+      persist();
+      refresh(true);
       return;
     case "style":
     case "color":
