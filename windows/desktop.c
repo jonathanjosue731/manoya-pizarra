@@ -198,7 +198,7 @@ static HRESULT STDMETHODCALLTYPE initializedCall(ICoreWebView2CreateCoreWebView2
     }
     ICoreWebView2Controller4 *ctrl4=NULL;
     if(SUCCEEDED(ICoreWebView2Controller_QueryInterface(ctrl,&controller4ID,(void**)&ctrl4))&&ctrl4){
-        ICoreWebView2Controller4_put_AllowExternalDrop(ctrl4,FALSE);
+        ICoreWebView2Controller4_put_AllowExternalDrop(ctrl4,TRUE);
         ICoreWebView2Controller4_Release(ctrl4);
     }
     EventRegistrationToken navToken={0},msgToken={0};
