@@ -7,12 +7,33 @@ function nodeHTML(n) {
     inner = `<div class="nodeHead">${tile(n)}<h2>${esc(n.title || "Sin título")}</h2>${more}</div><p>${esc(n.summary)}</p><div class="tail">${icon("Files")}${qty(n.items.length, "ficha")}${icon("ArrowUpRight")}</div>`;
   } else if (n.kind === "hub") {
     inner =
-      $("#art").innerHTML +
-      `<h1>${esc(n.title || "Sin título")}<svg class="swoosh" viewBox="0 0 160 13" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9Q73 -1 155 7Q95 5 31 11" stroke="#ffdc63" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><p>${esc(n.summary)}</p>`;
+      (n.hideArt ? "" : $("#art").innerHTML) +
+      `<h1>${esc(n.title)}<svg class="swoosh" viewBox="0 0 160 13" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9Q73 -1 155 7Q95 5 31 11" stroke="#ffdc63" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1><p>${esc(n.summary)}</p>`;
   } else if (n.kind === "sticky") {
     inner = `<span class="tape"></span><span class="words">${esc(n.title || "Escribe aquí")}${n.title.length < 42 ? '<svg class="scribble" viewBox="0 0 80 10" aria-hidden="true"><path d="M3 7Q32 2 76 5M22 9Q51 5 68 7" fill="none" stroke="#ed9d44" stroke-width="2.7" stroke-linecap="round"/></svg>' : ""}</span>`;
+  } else if (n.kind === "shape") {
+    inner = `<span class="shapeLabel">${esc(n.title || "Escribe aquí")}</span>`;
+  } else if (n.kind === "image") {
+    inner = `<img src="${esc(n.src)}" alt="${esc(n.title)}" draggable="false" style="aspect-ratio:${n.ratio}">`;
   } else inner = esc(n.title || "Texto");
   return `<div class="card">${inner}</div><div class="resize" title="Arrastra para cambiar el ancho"></div>`;
+}
+function fitLabel(el) {
+  const label = $(".shapeLabel", el);
+  if (!label) return;
+  // Priorizar palabras completas antes de partir un término que no quepa.
+  label.style.overflowWrap = "normal";
+  let low = 6,
+    high = Math.min(42, Math.round(el.offsetWidth / 8));
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2);
+    label.style.fontSize = mid + "px";
+    if (label.scrollHeight > label.clientHeight || label.scrollWidth > label.clientWidth)
+      high = mid - 1;
+    else low = mid;
+  }
+  label.style.overflowWrap = "anywhere";
+  label.style.fontSize = low + "px";
 }
 function positionNode(n, el) {
   el.style.left = n.x + "px";
@@ -36,7 +57,11 @@ function renderNode(n) {
     (linkStart === n.id ? " pending" : "");
   el.style.cssText = colors(n.color) + ";--tilt:" + (n.tilt || 0) + "deg";
   positionNode(n, el);
+  if (n.kind === "sticky") el.dataset.paper = n.paper || "tape";
+  if (n.kind === "shape") el.dataset.shape = n.shape;
   el.innerHTML = nodeHTML(n);
+  if (n.kind === "shape") fitLabel(el);
+  if (n.kind === "hub" && !n.title) $("h1", el).hidden = true;
   el.setAttribute("aria-label", "Editar " + nameOf(n));
 }
 function renderBoard() {
@@ -64,10 +89,25 @@ function bounds() {
   for (const n of data.nodes) {
     const { w, h } = size(n),
       m = n.tilt ? 10 : 0;
-    add(n.x - w / 2 - m, n.y - h / 2 - (n.kind === "hub" ? 131 : n.kind === "sticky" ? 18 : 0) - m);
+    add(
+      n.x - w / 2 - m,
+      n.y - h / 2 - (n.kind === "hub" && !n.hideArt ? 131 : n.kind === "sticky" ? 18 : 0) - m,
+    );
     add(n.x + w / 2 + m, n.y + h / 2 + m);
   }
   for (const s of data.strokes) for (const p of s.pts) add(...p);
+  if (x1 === Infinity) {
+    add(-320, -210);
+    add(320, 210);
+  }
+  if (x1 === x2) {
+    x1--;
+    x2++;
+  }
+  if (y1 === y2) {
+    y1--;
+    y2++;
+  }
   return { x1, x2, y1, y2, w: x2 - x1, h: y2 - y1, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2 };
 }
 // Elegir los lados de anclaje a partir de las dimensiones de las dos tarjetas.
@@ -265,7 +305,7 @@ function renderBar() {
     x = n.x;
     y = n.y - box.h / 2;
     body +=
-      btn("Palette", "palette", "Cambiar color", `data-id="${id}"`) +
+      (n.kind === "image" ? "" : btn("Palette", "palette", "Cambiar color", `data-id="${id}"`)) +
       btn("Spline", "startLink", "Conectar", `data-id="${id}"`);
     if (n.kind !== "hub") body += btn("Copy", "duplicate", "Duplicar (Ctrl + D)", `data-id="${id}"`);
   } else if (e) {
@@ -280,10 +320,8 @@ function renderBar() {
   if (selected.length === 1 && !n)
     body += btn("Palette", "palette", "Cambiar color", `data-id="${id}"`);
   if (selected.length > 1) body = "";
-  if (n?.kind !== "hub" || selected.length > 1)
-    body +=
-      (body ? '<span class="vr"></span>' : "") +
-      btn("Trash2", "remove", "Eliminar selección", "", "bad");
+  body +=
+    (body ? '<span class="vr"></span>' : "") + btn("Trash2", "remove", "Eliminar selección", "", "bad");
   bar.innerHTML = body;
   bar.hidden = false;
   x = x * cam.z + cam.x;
@@ -297,6 +335,7 @@ function renderBar() {
 }
 function setTool(t, from = "") {
   currentTool = t;
+  if (t !== "place") pendingObject = null;
   linkStart = from;
   view.dataset.tool = t;
   $$("#tools [data-tool]").forEach((b) => {
@@ -306,9 +345,10 @@ function setTool(t, from = "") {
   const hint = {
     link: from ? "Elige otra tarjeta para conectarla" : "Elige dos tarjetas para conectarlas",
     draw: "Dibuja sobre el lienzo · Esc para salir",
-    erase: "Haz clic en un trazo o una conexión para borrarlo",
+    erase: "Haz clic en cualquier elemento para eliminarlo",
     topic: "Haz clic en el lienzo para crear una sección",
     sticky: "Haz clic para colocar la nota adhesiva",
+    place: "Haz clic para insertar · Esc para cancelar",
     text: "Haz clic para insertar texto",
     hand: "Arrastra para mover el lienzo · V para seleccionar",
   }[t];
@@ -337,7 +377,7 @@ function initTools() {
     const b = e.target.closest("button");
     if (!b) return;
     closePanel();
-    setTool(b.dataset.tool);
+    chooseTool(b.dataset.tool);
   };
 }
 
@@ -353,12 +393,24 @@ function spaceFor(n) {
   )
     n.y += 211;
 }
-function addNode(kind, p) {
+// Los recientes apuntan al objeto en uso, así reflejan también sus ediciones.
+const recentNode = (entry) => (typeof entry === "string" ? obj(entry) : entry);
+function remember(n, deleting = false) {
+  if (!n || !["shape", "image", "sticky", "hub"].includes(n.kind)) return;
+  const matches = (other) =>
+    other &&
+    (other.id === n.id ||
+      (other.kind === n.kind &&
+        (n.kind === "hub" ||
+          (n.kind === "image" && other.src === n.src) ||
+          (n.kind === "shape" && other.shape === n.shape) ||
+          (n.kind === "sticky" && (other.paper || "tape") === (n.paper || "tape")))));
+  const others = (data.recent || []).filter((entry) => !matches(recentNode(entry)));
+  data.recent = [deleting ? n : n.id, ...others].slice(0, recentLimit);
+}
+function addNode(kind, p, preset = {}) {
   const n = {
-    id: uid(),
     kind,
-    x: Math.round(p.x),
-    y: Math.round(p.y),
     w: kind === "topic" ? 326 : kind === "sticky" ? 218 : 238,
     icon: kind === "topic" ? "Layers" : kind === "sticky" ? "StickyNote" : "Type",
     color: kind === "sticky" ? "yellow" : kind === "text" ? "gray" : "violet",
@@ -366,13 +418,28 @@ function addNode(kind, p) {
     summary: "",
     items: [],
     tilt: kind === "sticky" ? -3 : 0,
+    ...preset,
   };
+  // Las plantillas nunca comparten identificadores ni fichas con la figura anterior.
+  n.id = uid();
+  n.x = Math.round(p.x);
+  n.y = Math.round(p.y);
+  n.items = n.items.map((i) => ({ ...i, id: uid() }));
+  if (kind === "hub" && hub()) {
+    openEditor(hub().id);
+    return;
+  }
   checkpoint();
   if (board.hidden) spaceFor(n);
+  else autoFit = false;
   data.nodes.push(n);
+  remember(n);
   persist();
   refresh();
-  openEditor(n.id, "", true);
+  if (kind === "image" || kind === "hub") {
+    setTool("select");
+    select([n.id]);
+  } else openEditor(n.id, "", true);
 }
 function duplicate(id) {
   const n = obj(id);
@@ -384,19 +451,20 @@ function duplicate(id) {
   f.items.forEach((i) => (i.id = uid()));
   checkpoint();
   data.nodes.push(f);
+  remember(f);
   persist();
   refresh();
   openEditor(f.id, "", true);
 }
 function removeObjects(list) {
-  const ids = list.filter((id) => get(id) && obj(id)?.kind !== "hub");
-  if (!ids.length) {
-    toast("La tarjeta central se puede editar y mover.");
-    return;
-  }
+  const ids = list.filter(get);
+  if (!ids.length) return;
+  hideMenu();
   const remove = () => {
     checkpoint();
-    if (ids.includes(active)) closePanel();
+    if (ids.includes(active) || [edge(active)?.a, edge(active)?.b].some((id) => ids.includes(id)))
+      closePanel();
+    for (const id of ids) remember(obj(id), true);
     data.nodes = data.nodes.filter((n) => !ids.includes(n.id));
     data.edges = data.edges.filter((e) => ![e.id, e.a, e.b].some((id) => ids.includes(id)));
     data.strokes = data.strokes.filter((s) => !ids.includes(s.id));
@@ -461,13 +529,18 @@ function onPointer(e) {
   document.activeElement?.blur?.();
   hideMenu();
   if (!pan && currentTool === "erase") {
-    if (other) removeObjects([other]);
-    else if (id) toast("Para eliminar una tarjeta, usa su menú de opciones.");
+    if (id || other) removeObjects([id || other]);
     return;
   }
   if (!pan && currentTool === "link") {
     if (id) linkNode(id);
     else if (linkStart) setTool("link");
+    return;
+  }
+  if (!pan && currentTool === "place") {
+    const preset = pendingObject;
+    setTool("select");
+    if (preset) addNode(preset.kind, pos, preset);
     return;
   }
   if (!pan && ["topic", "text", "sticky"].includes(currentTool)) {
@@ -576,6 +649,7 @@ function movePointer(e) {
     );
     n.x = g.startX + (n.w - g.w) / 2;
     positionNode(n, nodeEl(n.id));
+    if (n.kind === "shape") fitLabel(nodeEl(n.id));
     autoFit = false;
     drawLines();
     mapDraw();
@@ -709,9 +783,14 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (board.hidden) return;
+  if (k === "enter" && selected.length === 1 && !target.matches("button,.node")) {
+    e.preventDefault();
+    openEditor(selected[0], "", true);
+    return;
+  }
   if (k === "enter" && target.matches(".node")) {
     e.preventDefault();
-    openEditor(target.dataset.id);
+    openEditor(target.dataset.id, "", true);
     return;
   }
   if (k === " " && !target.matches("button")) {
@@ -728,7 +807,7 @@ document.addEventListener("keydown", (e) => {
   if (ctrl || e.altKey) return;
   if (["backspace", "delete"].includes(k) && selected.length) {
     e.preventDefault();
-    removeObjects(selected);
+    if (!e.repeat) removeObjects(selected);
     return;
   }
   if (k === "f") {
@@ -749,7 +828,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (shortcuts[k]) {
     closePanel();
-    setTool(shortcuts[k]);
+    chooseTool(shortcuts[k]);
   }
 });
 const releaseSpace = () => {
