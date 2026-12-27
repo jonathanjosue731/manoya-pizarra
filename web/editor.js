@@ -42,13 +42,36 @@ function entry(i, parent) {
 function section(n, isDoc = false) {
   const attrs = `data-id="${n.id}"`,
     isGroup = n.kind === "hub" || n.kind === "topic",
-    title = isGroup ? "Título de la sección" : n.kind === "sticky" ? "Nota adhesiva" : "Texto libre";
+    title = isGroup
+      ? "Título de la sección"
+      : n.kind === "sticky"
+        ? "Nota adhesiva"
+        : n.kind === "shape"
+          ? shapes[n.shape]
+          : n.kind === "image"
+            ? "Descripción de la imagen"
+            : "Texto libre";
   let head = `<div class="sectionHead"><button class="groupIcon" data-act="symbols" title="Elegir ícono" aria-label="Elegir ícono" ${attrs}>${icon(n.icon)}</button>${isGroup ? field(n, "title", n.kind === "hub" ? "Nombre del proyecto" : title, "nodeTitle") : `<strong style="margin-top:8px">${title}</strong>`}${btn("Ellipsis", "nodeMenu", "Opciones de la tarjeta", attrs)}</div>`;
   head += isGroup
     ? field(n, "summary", n.kind === "hub" ? "Eslogan" : "Resumen de la sección", "nodeCaption")
     : field(n, "title", title, "bigEdit");
-  if (!isDoc)
+  if (n.kind === "image") {
+    if (isDoc) head += `<img class="docImage" src="${esc(n.src)}" alt="${esc(n.title)}">`;
+  } else if (!isDoc)
     head += `<div class="sectionTools">${swatches(n.id, n.color)}${n.kind === "sticky" ? `<button class="extra" data-act="tilt" ${attrs}>${icon("RotateCw")} Girar</button>` : ""}</div>`;
+  if (n.kind === "hub")
+    head += `<div class="sectionTools">
+    <button class="extra" data-act="toggleArt" ${attrs}>${icon("House")}${n.hideArt ? "Mostrar logo" : "Quitar logo"}</button>
+    <button class="extra" data-act="clearSlogan" ${attrs}>${icon("Trash2")} Quitar eslogan</button></div>`;
+  if (n.kind === "sticky" || n.kind === "shape") {
+    const options = n.kind === "sticky" ? papers : shapes;
+    head += `<div class="variantOptions">${Object.entries(options)
+      .map(
+        ([value, label]) =>
+          `<button ${attrs} data-act="variant" data-variant="${value}" aria-pressed="${value === (n.shape || n.paper || "tape")}">${label}</button>`,
+      )
+      .join("")}</div>`;
+  }
   let list = "";
   if (isGroup && !(isDoc && n.kind === "hub" && !n.items.length)) {
     list = `<div class="noteTop"><span class="cap">${qty(n.items.length, "ficha")}</span><button data-act="newItem" ${attrs}>${icon("Plus")} Añadir ficha</button></div>`;
@@ -75,7 +98,8 @@ function sizes(base) {
 }
 function refresh(keep = false) {
   $("#boardName").textContent = data.title;
-  document.title = nameOf(hub()) + " • " + data.title;
+  $(".brand").hidden = $(".brandvr").hidden = data.hideBrand === true;
+  document.title = (hub()?.title ? nameOf(hub()) + " • " : "") + data.title;
   if (board.hidden) {
     renderDoc(keep);
     return;
@@ -104,13 +128,17 @@ function renderPanel(keep = false) {
           ? "Sección"
           : n.kind === "sticky"
             ? "Nota adhesiva"
-            : "Texto"
+            : n.kind === "shape"
+              ? "Figura"
+              : n.kind === "image"
+                ? "Imagen"
+                : "Texto"
       : edge(active)
         ? "Conexión"
         : "Dibujo";
   panel.innerHTML = `<div class="panelTop"><strong>${icon("PencilLine")} Editar · ${name}</strong>${n ? btn("FileText", "showDoc", "Ver en el documento", `data-id="${active}"`) : ""}${btn("X", "done", "Cerrar (Esc)")}</div>
  <div class="scroller"><div class="panelBody">${n ? section(n) : relatedSection(o)}</div></div>
- <div class="panelEnd">${n?.kind !== "hub" ? btn("Trash2", "remove", "Eliminar", `data-id="${active}"`, "bad") : "<span></span>"}${n ? `<button class="secondary" data-act="startLink" data-id="${active}">${icon("Spline")} Conectar</button>` : ""}<button class="primary" data-act="done">${icon("Check")} Listo</button></div>`;
+ <div class="panelEnd">${btn("Trash2", "remove", "Eliminar (Supr)", `data-id="${active}"`, "bad")}${n ? `<button class="secondary" data-act="startLink" data-id="${active}">${icon("Spline")} Conectar</button>` : ""}<button class="primary" data-act="done">${icon("Check")} Listo</button></div>`;
   sizes(panel);
   $(".scroller", panel).scrollTop = y;
 }
@@ -160,7 +188,7 @@ function openEditor(id, sub = "", focus = false) {
     }
   }
   if (sub) focusItem(sub, focus);
-  else if (focus || n?.kind === "sticky" || n?.kind === "text" || !n) focusField(id);
+  else if (focus) focusField(id);
 }
 function focusField(id) {
   const el = $("#section-" + id + " textarea");
@@ -172,8 +200,8 @@ function focusField(id) {
 function renderDoc(keep = false) {
   const y = keep ? pages.scrollTop : 0;
   const ordered = [
-    hub(),
-    ...data.nodes.filter((n) => ["sticky", "text"].includes(n.kind)),
+    ...data.nodes.filter((n) => n.kind === "hub"),
+    ...data.nodes.filter(isAnnotation),
     ...data.nodes.filter((n) => n.kind === "topic"),
   ];
   $("#outline").innerHTML =
@@ -200,7 +228,7 @@ function renderDoc(keep = false) {
 }
 function docScroll() {
   if (doc.hidden) return;
-  let k = hub().id;
+  let k = hub()?.id || "";
   const threshold = pages.getBoundingClientRect().top + Math.min(155, pages.clientHeight * 0.24);
   for (const el of $$(".sheet>.section"))
     if (el.getBoundingClientRect().top < threshold) k = el.id.slice(8);
@@ -271,6 +299,8 @@ document.addEventListener("input", (e) => {
   if (!o) return;
   checkpoint(f);
   o[f.dataset.field] = f.value;
+  if (o.kind === "hub" && !board.hidden)
+    document.title = (o.title ? nameOf(o) + " • " : "") + data.title;
   fixSize(f);
   persist();
   if (obj(o.id)) {
