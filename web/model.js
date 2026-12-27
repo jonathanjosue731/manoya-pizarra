@@ -118,12 +118,31 @@ const icons = [
   "StickyNote",
   "Type",
 ];
-const nameOf = (n) => flat(n?.title) || "Sin título";
+const shapes = {
+  square: "Cuadrado",
+  circle: "Círculo",
+  triangle: "Triángulo",
+  rectangle: "Rectángulo",
+  diamond: "Rombo",
+  hexagon: "Hexágono",
+};
+const papers = {
+  tape: "Con cinta",
+  plain: "Cuadrada",
+  folded: "Esquina doblada",
+  ruled: "Rayada",
+  pin: "Con chincheta",
+};
+const recentLimit = 8;
+const isAnnotation = (n) => ["sticky", "text", "shape", "image"].includes(n.kind);
+const nameOf = (n) =>
+  flat(n?.title) ||
+  (n?.kind === "shape" ? shapes[n.shape] : n?.kind === "image" ? "Imagen" : "Sin título");
 
 // Validar el grafo completo antes de sustituir el estado de la sesión.
 function validate(v) {
   const seen = new Set(),
-    kinds = new Set(["hub", "topic", "sticky", "text"]),
+    kinds = new Set(["hub", "topic", "sticky", "text", "image", "shape"]),
     num = (x) => Number.isFinite(x) && Math.abs(x) <= 1e8,
     str = (x) => typeof x === "string";
   function check(test) {
@@ -143,10 +162,21 @@ function validate(v) {
       str(v.title) &&
       [v.nodes, v.edges, v.strokes].every(Array.isArray),
   );
-  check(v.nodes.filter((n) => n.kind === "hub").length === 1);
+  check(v.nodes.filter((n) => n.kind === "hub").length <= 1);
   const ids = new Set(v.nodes.map((n) => n.id));
-  for (const n of v.nodes) {
+  function checkNode(n) {
     base(n);
+    if (n.kind === "shape") check(str(n.shape) && Object.hasOwn(shapes, n.shape));
+    if (n.kind === "sticky" && "paper" in n) check(str(n.paper) && Object.hasOwn(papers, n.paper));
+    if (n.kind === "hub" && "hideArt" in n) check(typeof n.hideArt === "boolean");
+    if (n.kind === "image") {
+      check(num(n.ratio) && n.ratio >= 0.05 && n.ratio <= 20);
+      check(
+        str(n.src) &&
+          n.src.length <= 4000000 &&
+          /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(n.src),
+      );
+    }
     check(
       kinds.has(n.kind) &&
         [n.x, n.y, n.w].every(num) &&
@@ -164,6 +194,7 @@ function validate(v) {
       check(str(i.title) && str(i.body));
     }
   }
+  v.nodes.forEach(checkNode);
   for (const e of v.edges) {
     base(e);
     check(
@@ -186,6 +217,17 @@ function validate(v) {
         s.pts.every((p) => Array.isArray(p) && p.length === 2 && p.every(num)),
     );
   }
+  // En uso se guarda solo una referencia. Al borrar se conserva una plantilla independiente.
+  if ("recent" in v) {
+    check(Array.isArray(v.recent) && v.recent.length <= recentLimit);
+    for (const entry of v.recent) {
+      if (str(entry)) check(ids.has(entry));
+      else {
+        checkNode(entry);
+        check(["shape", "sticky", "image", "hub"].includes(entry.kind));
+      }
+    }
+  }
   return v;
 }
 
@@ -203,12 +245,17 @@ function projectText(d) {
       body.push("", prefix + (j + 1) + ". " + title(i), i.body);
     });
   }
-  body.push(title(root) + " — " + d.title, root.summary);
-  notes(root, "");
-  const free = d.nodes.filter((n) => ["sticky", "text"].includes(n.kind));
+  if (root) {
+    body.push((txt(root.title) ? title(root) + " — " : "") + d.title, root.summary);
+    notes(root, "");
+  } else body.push(d.title);
+  const free = d.nodes.filter(isAnnotation);
   if (free.length) {
     section("Anotaciones de la pizarra");
-    free.forEach((n) => body.push("", title(n)));
+    free.forEach((n) => {
+      const type = n.kind === "image" ? "Imagen" : n.kind === "shape" ? shapes[n.shape] : "";
+      body.push("", type ? "[" + type + "] " + txt(n.title) : title(n));
+    });
   }
   d.nodes
     .filter((n) => n.kind === "topic")
