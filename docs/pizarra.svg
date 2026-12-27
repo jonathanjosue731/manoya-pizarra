@@ -1,0 +1,133 @@
+<svg width="1400" height="804" viewBox="0 0 1400 804" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Liberation Sans, sans-serif">
+<title>ManoYa · Taller vecinal</title><desc>Vista del proyecto de demostración con seis secciones, quince fichas y una nota. Los colores identifican las ramas del mapa.</desc>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#cdd2e2"/></pattern>
+<linearGradient id="violet"><stop stop-color="#7955ed"/><stop offset="1" stop-color="#633ecd"/></linearGradient></defs>
+<rect width="1400" height="804" fill="#f8f9fc"/><rect width="1400" height="804" fill="url(#grid)"/>
+<rect x="0" y="0" width="1400" height="72" rx="0" fill="white" stroke="#e5e5ed"/>
+<svg x="23" y="17" width="38" height="38" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="14" fill="#6844e4"/><path d="M9.2 33.7 13.7 16a3 3 0 0 1 5.7-.3l4.5 12.1 6.8-13a2.7 2.7 0 0 1 5.1.9l3.1 18.1" stroke="#fff" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="35.5" r="3" fill="#ffda5b"/></svg><text x="71" y="44" font-size="24" fill="#23243b" font-weight="700" text-anchor="start">ManoYa</text>
+<path d="M181 22v28" stroke="#dbdce8"/>
+<text x="206" y="42" font-size="16" fill="#404158" font-weight="600" text-anchor="start">Taller vecinal</text><g transform="translate(331 29) scale(0.667)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+<rect x="566" y="14" width="268" height="44" rx="12" fill="#f1f2f7" stroke="none"/><rect x="570" y="18" width="117" height="36" rx="9" fill="white" stroke="none"/>
+<g transform="translate(585 27) scale(0.750)" stroke="#603cda" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></g><text x="611" y="41" font-size="15" fill="#603cda" font-weight="700" text-anchor="start">Pizarra</text>
+<g transform="translate(696 27) scale(0.750)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g><text x="722" y="41" font-size="15" fill="#666781" font-weight="700" text-anchor="start">Documento</text>
+<g transform="translate(1052 26) scale(0.833)" stroke="#25845d" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g><text x="1081" y="41" font-size="14" fill="#555870" font-weight="400" text-anchor="start">Guardado</text><g transform="translate(1177 25) scale(0.875)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>
+<rect x="1221" y="15" width="155" height="42" rx="10" fill="#6744e3" stroke="none"/><g transform="translate(1238 26) scale(0.792)" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></g><text x="1268" y="41" font-size="15" fill="#fff" font-weight="700" text-anchor="start">Exportar .txt</text>
+<rect x="16" y="239" width="50" height="344" rx="14" fill="white" stroke="#e2e5ed"/>
+<rect x="22" y="246" width="38" height="38" rx="9" fill="#6744e3" stroke="none"/>
+<g transform="translate(31 255) scale(0.833)" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z"/></g>
+<g transform="translate(31 297) scale(0.833)" stroke="#41435a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g>
+<g transform="translate(31 339) scale(0.833)" stroke="#41435a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></g>
+<g transform="translate(31 381) scale(0.833)" stroke="#41435a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M15 3v5a1 1 0 0 0 1 1h5"/></g>
+<g transform="translate(31 423) scale(0.833)" stroke="#41435a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></g>
+<g transform="translate(31 465) scale(0.833)" stroke="#41435a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 17A12 12 0 0 1 17 5"/></g>
+<g transform="translate(31 507) scale(0.833)" stroke="#41435a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></g>
+<g transform="translate(31 549) scale(0.833)" stroke="#41435a" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></g>
+<path d="M 557 364 C 475 364 494 200 409 200" stroke="#ae92fa" stroke-width="3" fill="none"/>
+<circle cx="414" cy="200" r="4.6" fill="white" stroke="#ae92fa" stroke-width="3"/>
+<g transform="translate(83 117)">
+<rect x="1" y="4" width="326" height="166" rx="18" fill="#e9e9f188" stroke="none"/><rect x="0" y="0" width="326" height="166" rx="18" fill="#eee9ff" stroke="#d8cbfc"/>
+<rect x="20" y="17" width="37" height="37" rx="11" fill="#dcd0ff" stroke="none"/><g transform="translate(28 25) scale(0.875)" stroke="#6241ca" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></g>
+<text x="68" y="42" font-size="20" fill="#22233a" font-weight="700" text-anchor="start">Idea del taller</text>
+<g transform="translate(286 26) scale(0.792)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g>
+<text x="21" y="80" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">Aprender a reparar objetos de uso</text>
+<text x="21" y="102" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">diario en vez de desecharlos.</text>
+<g transform="translate(20 130) scale(0.708)" stroke="#6241ca" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></g><text x="45" y="144" font-size="14" fill="#6241ca" font-weight="700" text-anchor="start">3 fichas</text><g transform="translate(287 130) scale(0.792)" stroke="#6241ca" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+</g>
+<path d="M 557 414 C 475 414 494 414 409 414" stroke="#78b3f2" stroke-width="3" fill="none"/>
+<circle cx="414" cy="414" r="4.6" fill="white" stroke="#78b3f2" stroke-width="3"/>
+<g transform="translate(83 331)">
+<rect x="1" y="4" width="326" height="166" rx="18" fill="#e9e9f188" stroke="none"/><rect x="0" y="0" width="326" height="166" rx="18" fill="#e4f1ff" stroke="#bddcfa"/>
+<rect x="20" y="17" width="37" height="37" rx="11" fill="#c6e0ff" stroke="none"/><g transform="translate(28 25) scale(0.875)" stroke="#245fbb" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></g>
+<text x="68" y="42" font-size="20" fill="#22233a" font-weight="700" text-anchor="start">Estaciones</text>
+<g transform="translate(286 26) scale(0.792)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g>
+<text x="21" y="80" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">Tres mesas de trabajo para elegir</text>
+<text x="21" y="102" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">según el objeto que traigas.</text>
+<g transform="translate(20 130) scale(0.708)" stroke="#245fbb" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></g><text x="45" y="144" font-size="14" fill="#245fbb" font-weight="700" text-anchor="start">3 fichas</text><g transform="translate(287 130) scale(0.792)" stroke="#245fbb" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+</g>
+<path d="M 557 464 C 475 464 494 628 409 628" stroke="#ef8bb9" stroke-width="3" fill="none"/>
+<circle cx="414" cy="628" r="4.6" fill="white" stroke="#ef8bb9" stroke-width="3"/>
+<g transform="translate(83 545)">
+<rect x="1" y="4" width="326" height="166" rx="18" fill="#e9e9f188" stroke="none"/><rect x="0" y="0" width="326" height="166" rx="18" fill="#fce6f0" stroke="#f4c8db"/>
+<rect x="20" y="17" width="37" height="37" rx="11" fill="#ffcfe3" stroke="none"/><g transform="translate(28 25) scale(0.875)" stroke="#ba407e" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></g>
+<text x="68" y="42" font-size="20" fill="#22233a" font-weight="700" text-anchor="start">Equipo</text>
+<g transform="translate(286 26) scale(0.792)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g>
+<text x="21" y="80" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">Organizar turnos para recibir al</text>
+<text x="21" y="102" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">grupo y acompañar cada mesa.</text>
+<g transform="translate(20 130) scale(0.708)" stroke="#ba407e" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></g><text x="45" y="144" font-size="14" fill="#ba407e" font-weight="700" text-anchor="start">2 fichas</text><g transform="translate(287 130) scale(0.792)" stroke="#ba407e" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+</g>
+<path d="M 843 364 C 925 364 906 200 991 200" stroke="#f2a062" stroke-width="3" fill="none"/>
+<circle cx="986" cy="200" r="4.6" fill="white" stroke="#f2a062" stroke-width="3"/>
+<g transform="translate(991 117)">
+<rect x="1" y="4" width="326" height="166" rx="18" fill="#e9e9f188" stroke="none"/><rect x="0" y="0" width="326" height="166" rx="18" fill="#ffecdc" stroke="#f9d1b3"/>
+<rect x="20" y="17" width="37" height="37" rx="11" fill="#ffdab9" stroke="none"/><g transform="translate(28 25) scale(0.875)" stroke="#b74c19" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></g>
+<text x="68" y="42" font-size="20" fill="#22233a" font-weight="700" text-anchor="start">Materiales</text>
+<g transform="translate(286 26) scale(0.792)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g>
+<text x="21" y="80" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">Qué aporta el taller y qué necesita</text>
+<text x="21" y="102" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">traer cada participante.</text>
+<g transform="translate(20 130) scale(0.708)" stroke="#b74c19" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></g><text x="45" y="144" font-size="14" fill="#b74c19" font-weight="700" text-anchor="start">3 fichas</text><g transform="translate(287 130) scale(0.792)" stroke="#b74c19" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+</g>
+<path d="M 843 414 C 925 414 906 414 991 414" stroke="#62c597" stroke-width="3" fill="none"/>
+<circle cx="986" cy="414" r="4.6" fill="white" stroke="#62c597" stroke-width="3"/>
+<g transform="translate(991 331)">
+<rect x="1" y="4" width="326" height="166" rx="18" fill="#e9e9f188" stroke="none"/><rect x="0" y="0" width="326" height="166" rx="18" fill="#e2f6e9" stroke="#bde7ce"/>
+<rect x="20" y="17" width="37" height="37" rx="11" fill="#bfeccc" stroke="none"/><g transform="translate(28 25) scale(0.875)" stroke="#1c7a50" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></g>
+<text x="68" y="42" font-size="20" fill="#22233a" font-weight="700" text-anchor="start">Programa</text>
+<g transform="translate(286 26) scale(0.792)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g>
+<text x="21" y="80" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">Desde el montaje de las mesas</text>
+<text x="21" y="102" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">hasta la muestra de resultados.</text>
+<g transform="translate(20 130) scale(0.708)" stroke="#1c7a50" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></g><text x="45" y="144" font-size="14" fill="#1c7a50" font-weight="700" text-anchor="start">2 fichas</text><g transform="translate(287 130) scale(0.792)" stroke="#1c7a50" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+</g>
+<path d="M 843 464 C 925 464 906 628 991 628" stroke="#5bc3d0" stroke-width="3" fill="none"/>
+<circle cx="986" cy="628" r="4.6" fill="white" stroke="#5bc3d0" stroke-width="3"/>
+<g transform="translate(991 545)">
+<rect x="1" y="4" width="326" height="166" rx="18" fill="#e9e9f188" stroke="none"/><rect x="0" y="0" width="326" height="166" rx="18" fill="#def5f7" stroke="#b2e3e8"/>
+<rect x="20" y="17" width="37" height="37" rx="11" fill="#afe9ea" stroke="none"/><g transform="translate(28 25) scale(0.875)" stroke="#127280" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text x="68" y="42" font-size="20" fill="#22233a" font-weight="700" text-anchor="start">Lugar y acceso</text>
+<g transform="translate(286 26) scale(0.792)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g>
+<text x="21" y="80" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">Distribución de la sala y señalización</text>
+<text x="21" y="102" font-size="15.6" fill="#3f4254" font-weight="400" text-anchor="start">del centro vecinal.</text>
+<g transform="translate(20 130) scale(0.708)" stroke="#127280" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></g><text x="45" y="144" font-size="14" fill="#127280" font-weight="700" text-anchor="start">2 fichas</text><g transform="translate(287 130) scale(0.792)" stroke="#127280" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+</g>
+<svg x="587" y="173" width="226" height="114" viewBox="0 0 260 132" class="illustration" fill="none" stroke="#373066" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" aria-hidden="true">
+ <path d="M15 104c-13-25 18-39 29-25 10 14-12 24-14 6-2-26 48-41 77-37M158 61c30-44 93-37 83 6-2 9-11 10-14 3-4-10 17-17 25 2" stroke="#9480eb" stroke-width="2.5" stroke-dasharray="4 7"/>
+ <path d="M59 119q55 3 144-1" stroke="#a69ae0" stroke-width="3"/>
+ <path d="M144 24l14 .4.3 31-14-4Z" fill="#b9a6ff"/>
+ <path d="M88 61l42-36 41 37-.6 54L88 117Z" fill="#fffefa"/>
+ <path d="M90 75l40-34 39 33v-9l-39-35-40 35" fill="#dbd3ff" stroke="none"/>
+ <path d="M78 60l49-44q3-3 6 0l48 44-7 9-44-39-45 39Z" fill="#a18aff"/>
+ <path d="M135 116V87q0-13 12-13 12 0 12 13v29Z" fill="#ac98ff"/>
+ <path d="M140 96h1" stroke-width="4"/>
+ <path d="M99 78l24-.6V100H99z" fill="#ffdf77"/>
+ <path d="M111 78v21m-12-10h24" stroke-width="2.7"/>
+ <circle cx="130" cy="55" r="6" fill="#ffdc6b" stroke-width="3"/>
+ <path d="M84 117Q65 105 68 90q3-10 14 0-3-23 8-19 9 3 8 23 12-8 13 2 0 10-13 20z" fill="#b4e5cc" stroke-width="3"/>
+ <path d="M90 116l-1-23m0 15l-10-9" stroke-width="2.5"/>
+ <g transform="rotate(-22 66 88)">
+  <path d="M61 115l.1-44q-13-6-12-20 1-10 10-14l.4 18 8 5 8-5-.4-19c16 6 17 27 3 35l-1 44q-9 10-16 0Z" fill="#e0daff"/>
+  <path d="M72 74v35" stroke="#a18aff" stroke-width="4"/>
+  <circle cx="69" cy="110" r="2" fill="#373066"/>
+ </g>
+ <path d="M170 117q-4-7 3-14 4-4 10 0-3-18 8-18 12 0 9 19 17-7 13 8l-4 5Z" fill="#a3dfbf" stroke-width="3"/>
+ <g transform="rotate(13 197 51)">
+  <path d="M199 84q-23-22-23-39a23 23 0 0 1 46 0q0 16-23 39Z" fill="#ffcf57"/>
+  <circle cx="199" cy="45" r="9" fill="#fffdf8"/>
+ </g>
+ <g stroke="#7252d9" stroke-width="3.2"><path d="M86 18l-.5 12m-6-6 12-.4M231 92v12m-6-6h12M21 52v10m-5-5h10"/></g>
+ <g fill="#ffcd49" stroke="#efa92d" stroke-width="1.8"><path d="M43 17q0 9 8 9-7 1-8 10-1-9-9-10 8-1 9-9ZM170 2q0 8 7 8-7 1-7 8-1-7-7-8 6 0 7-8Z"/></g>
+ <path d="M230 20l6-7m0 17 10-3M107 8l2 6" stroke="#9380e9" stroke-width="3"/>
+</svg>
+<rect x="557" y="333" width="286" height="162" rx="23" fill="url(#violet)" stroke="none"/>
+<text x="700" y="396" font-size="44" fill="#fff" font-weight="700" text-anchor="middle">ManoYa</text>
+<path d="M617 407Q677 396 780 407Q720 404 646 411" stroke="#ffdc63" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+<text x="700" y="442" font-size="18" fill="#fff" font-weight="400" text-anchor="middle">Una mañana para compartir</text>
+<text x="700" y="466" font-size="18" fill="#fff" font-weight="400" text-anchor="middle">oficios en el barrio.</text>
+<g transform="rotate(-4 700 633)">
+<rect x="592" y="565" width="218" height="134" rx="4" fill="#e4dfc8" stroke="none"/><rect x="591" y="561" width="218" height="134" rx="4" fill="#ffef92" stroke="none"/>
+<rect x="660" y="549" width="80" height="26" transform="rotate(6 700 562)" fill="#ebdcb1" opacity=".8"/>
+<text x="700" y="624" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-style="italic" fill="#363147">¡Sábado</text>
+<text x="700" y="651" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-style="italic" fill="#363147">a las 10!</text>
+<path d="M661 661Q694 655 739 659M682 664Q701 660 731 661" fill="none" stroke="#e99437" stroke-width="3"/></g>
+<rect x="20" y="742" width="96" height="42" rx="12" fill="white" stroke="#dee0eb"/><g transform="translate(35 753) scale(0.833)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></g><g transform="translate(79 753) scale(0.833)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></g>
+<rect x="1161" y="742" width="218" height="42" rx="12" fill="white" stroke="#dee0eb"/><g transform="translate(1176 754) scale(0.750)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></g><g transform="translate(1225 753) scale(0.833)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></g><text x="1255" y="769" font-size="15" fill="#2b2c41" font-weight="700" text-anchor="start">100%</text><g transform="translate(1307 753) scale(0.833)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></g><g transform="translate(1345 753) scale(0.750)" stroke="#373852" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></g>
+<text x="700" y="769" font-size="14" fill="#6f738b" font-weight="400" text-anchor="middle">Haz clic para editar · Arrastra para mover</text>
+</svg>
